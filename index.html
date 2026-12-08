@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Egyptian Aviation Management — Airline Representation in Egypt</title>
+  <meta name="description" content="Egyptian Aviation Management represents air carriers before the Egyptian authorities and supervises the services their flights need at Egyptian airports.">
+  <meta property="og:title" content="Egyptian Aviation Management">
+  <meta property="og:description" content="Airline representation, flight permits and station supervision at Egyptian airports.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/eam-emblem-512.png">
+  <meta name="theme-color" content="#0D2048">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:      #0D2048;
+      --navy-deep: #091735;
+      --navy-soft: #1B3166;
+      --gold:      #C9A22C;
+      --gold-pale: #E6D08A;
+      --gold-ink:  #7F6410;   /* gold dark enough to read on white */
+      --ink:       #1C1C28;
+      --grey:      #555B6B;
+      --line:      #DCDFE8;
+      --tint:      #F4F6FA;
+      --white:     #FFFFFF;
+      --wrap:      1120px;
+    }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      background: var(--white);
+      color: var(--ink);
+      font-family: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+    .wrap { width: 100%; max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+
+    /* ── Header ─────────────────────────────────────────── */
+    .site-header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: saturate(140%) blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; min-width: 0; }
+    .brand img { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+    .brand-name { font-weight: 600; font-size: 16px; letter-spacing: .14em; color: var(--navy); line-height: 1.2; white-space: nowrap; }
+    .brand-sub  { font-weight: 500; font-size: 10px; letter-spacing: .34em; color: var(--gold-ink); line-height: 1.6; white-space: nowrap; }
+
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a { font-size: 13.5px; font-weight: 500; letter-spacing: .04em; color: var(--navy); text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
+    .nav a:hover { border-bottom-color: var(--gold); }
+    .nav a.btn { border-bottom: 0; padding: 11px 22px; }
+
+    .btn {
+      display: inline-block; font-family: inherit; font-size: 13.5px; font-weight: 600; letter-spacing: .06em;
+      text-decoration: none; padding: 12px 24px; border-radius: 3px; border: 1.5px solid transparent; cursor: pointer;
+      transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+    }
+    .btn-navy  { background: var(--navy); color: var(--white) !important; }
+    .btn-navy:hover { background: var(--navy-soft); }
+    .btn-gold  { background: var(--gold); color: var(--navy-deep); }
+    .btn-gold:hover { background: var(--gold-pale); }
+    .btn-ghost { border-color: rgba(255,255,255,.45); color: var(--white); }
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold-pale); }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    .hero { position: relative; background: var(--navy); color: var(--white); overflow: hidden; }
+    .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px;
+      background: linear-gradient(90deg, var(--gold) 0, var(--gold) 28%, transparent 28%); }
+    .hero .wrap { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 56px; padding-top: 96px; padding-bottom: 104px; }
+
+    .kicker { text-wrap: balance; font-size: 11.5px; font-weight: 600; letter-spacing: .26em; text-transform: uppercase; color: var(--gold); }
+    .kicker span { color: rgba(255,255,255,.35); padding: 0 .5em; }
+
+    .hero h1 { font-size: clamp(34px, 4.6vw, 54px); line-height: 1.14; font-weight: 600; letter-spacing: -.01em; margin: 22px 0 22px; text-wrap: balance; }
+    .hero h1 em { font-style: normal; color: var(--gold-pale); }
+    .hero p.lead { font-size: 18px; line-height: 1.7; color: rgba(255,255,255,.84); max-width: 56ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+
+    .hero-art { position: relative; justify-self: center; width: min(340px, 100%); aspect-ratio: 1; }
+    .hero-art img { position: relative; width: 100%; height: 100%; border-radius: 50%; background: var(--white); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+    .flightpath { position: absolute; inset: -34% -46% auto auto; width: 150%; pointer-events: none; opacity: .9; }
+
+    /* ── Sections ───────────────────────────────────────── */
+    section { padding: 92px 0; }
+    section.tint { background: var(--tint); }
+
+    .label { font-size: 11.5px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--gold-ink); }
+    h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.22; font-weight: 600; color: var(--navy); margin: 14px 0 18px; letter-spacing: -.005em; text-wrap: balance; }
+    .rule { display: block; width: 100%; height: 2px; background: var(--navy); position: relative; margin-bottom: 40px; }
+    .rule::after { content: ""; position: absolute; left: 0; top: -2px; width: 96px; height: 6px; background: var(--gold); }
+    .intro { font-size: 17px; color: var(--grey); max-width: 68ch; }
+
+    /* Services */
+    .families { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 48px; }
+    .family { background: var(--white); border: 1px solid var(--line); border-top: 3px solid var(--navy); padding: 30px 28px 24px; }
+    .family .icon { width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--gold); display: grid; place-items: center; margin-bottom: 18px; }
+    .family .icon svg { width: 22px; height: 22px; stroke: var(--navy); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+    .family h3 { font-size: 18px; font-weight: 600; color: var(--navy); line-height: 1.35; }
+    .family > p { font-size: 14.5px; color: var(--grey); margin: 8px 0 18px; }
+    .family ul { list-style: none; border-top: 1px solid var(--line); }
+    .family li { padding: 15px 0; border-bottom: 1px solid var(--line); }
+    .family li:last-child { border-bottom: 0; }
+    .family li strong { display: block; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .family li span { display: block; font-size: 13.5px; line-height: 1.6; color: var(--grey); margin-top: 4px; }
+
+    /* Approach */
+    .approach { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+    .principles { list-style: none; counter-reset: p; }
+    .principles li { counter-increment: p; position: relative; padding: 0 0 30px 62px; }
+    .principles li:last-child { padding-bottom: 0; }
+    .principles li::before {
+      content: counter(p); position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 50%;
+      border: 2px solid var(--gold); color: var(--navy); font-weight: 600; font-size: 15px; display: grid; place-items: center; background: var(--white);
+    }
+    .principles h3 { font-size: 17px; font-weight: 600; color: var(--navy); line-height: 1.4; padding-top: 7px; }
+    .principles p { font-size: 15px; color: var(--grey); margin-top: 6px; }
+
+    .panel { background: var(--navy); color: var(--white); padding: 38px 36px; position: relative; }
+    .panel::before { content: ""; position: absolute; left: 0; top: 0; width: 96px; height: 5px; background: var(--gold); }
+    .panel h3 { font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .panel ul { list-style: none; }
+    .panel li { padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,.14); font-size: 15px; line-height: 1.5; }
+    .panel li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .panel li small { display: block; font-size: 13px; color: rgba(255,255,255,.66); margin-top: 2px; }
+
+    /* Stations */
+    .stations { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 44px; }
+    .station { background: var(--white); border: 1px solid var(--line); padding: 26px 24px; }
+    .station .code { font-size: 30px; font-weight: 700; letter-spacing: .06em; color: var(--navy); line-height: 1; }
+    .station .name { font-size: 15px; font-weight: 600; color: var(--ink); margin-top: 14px; line-height: 1.4; }
+    .station .state { display: inline-block; margin-top: 12px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 4px 10px; border-radius: 2px; }
+    .station { border-top: 3px solid var(--navy); }
+    .station.main { border-top-color: var(--gold); }
+    .station.main .state { background: var(--navy); color: var(--white); }
+
+    /* Company */
+    .company { display: grid; grid-template-columns: 1.1fr .9fr; gap: 64px; align-items: start; }
+    .company p + p { margin-top: 16px; }
+    .company p { color: var(--grey); font-size: 16px; }
+    .facts { border-top: 2px solid var(--navy); }
+    .facts div { display: grid; grid-template-columns: 140px 1fr; gap: 16px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .facts dt { font-weight: 600; color: var(--navy); }
+    .facts dd { color: var(--ink); }
+
+    /* Contact */
+    .contact { background: var(--navy); color: var(--white); }
+    .contact h2 { color: var(--white); }
+    .contact .label { color: var(--gold); }
+    .contact .intro { color: rgba(255,255,255,.8); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 44px; }
+    .contact-card { border-top: 1px solid rgba(255,255,255,.22); padding-top: 22px; }
+    .contact-card h3 { font-size: 12px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .contact-card p, .contact-card a { font-size: 16px; line-height: 1.65; color: var(--white); text-decoration: none; }
+    .contact-card a { border-bottom: 1px solid rgba(201,162,44,.6); }
+    .contact-card a:hover { color: var(--gold-pale); }
+    .contact-card small { display: block; font-size: 13px; color: rgba(255,255,255,.62); margin-top: 4px; }
+    .contact .hero-actions { margin-top: 44px; }
+
+    /* Footer */
+    .values { background: var(--navy-deep); color: var(--gold); text-align: center; font-size: 11.5px; font-weight: 600; letter-spacing: .34em; text-transform: uppercase; padding: 18px 20px; }
+    .values span { color: rgba(255,255,255,.3); padding: 0 .8em; }
+    .site-footer { background: var(--white); border-top: 1px solid var(--line); }
+    .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-top: 22px; padding-bottom: 22px; font-size: 13px; color: var(--grey); flex-wrap: wrap; }
+
+    /* ── Responsive ─────────────────────────────────────── */
+    @media (max-width: 980px) {
+      .hero .wrap { grid-template-columns: 1fr; padding-top: 72px; padding-bottom: 84px; }
+      .hero-art { display: none; }
+      .families { grid-template-columns: 1fr; }
+      .approach, .company { grid-template-columns: 1fr; gap: 44px; }
+      .stations { grid-template-columns: repeat(2, 1fr); }
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .nav a:not(.btn) { display: none; }
+      section { padding: 68px 0; }
+      .wrap { padding: 0 22px; }
+      .hero p.lead { font-size: 16.5px; }
+      .facts div { grid-template-columns: 1fr; gap: 2px; }
+    }
+    @media (max-width: 420px) {
+      .brand-name { font-size: 13px; letter-spacing: .1em; }
+      .brand-sub { font-size: 8.5px; letter-spacing: .28em; }
+      .brand img { width: 40px; height: 40px; }
+      .nav a.btn { padding: 10px 16px; }
+      .stations { grid-template-columns: 1fr; }
+      .kicker { letter-spacing: .16em; font-size: 10.5px; line-height: 2; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Egyptian Aviation Management — home">
+      <img src="assets/eam-emblem-512.png" alt="" width="48" height="48">
+      <span>
+        <span class="brand-name">EGYPTIAN AVIATION</span><br>
+        <span class="brand-sub">— MANAGEMENT —</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#approach">How we work</a>
+      <a href="#stations">Stations</a>
+      <a href="#company">Company</a>
+      <a class="btn btn-navy" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">Airline Representation<span>|</span>Aviation Consultancy<span>|</span>Civil Aviation Services</p>
+        <h1>Your airline&rsquo;s representative <em>on the ground in Egypt</em>.</h1>
+        <p class="lead">Egyptian Aviation Management acts for air carriers before the Egyptian authorities and supervises every service their flights need at Egyptian airports, from the first permit to the last bag.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#services">Our services</a>
+          <a class="btn btn-ghost" href="#contact">Talk to us</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="flightpath" viewBox="0 0 520 300" fill="none">
+          <path d="M14 286 C 120 80, 330 20, 486 46" stroke="#C9A22C" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 13"/>
+          <g transform="translate(486 46) rotate(8)">
+            <path d="M0 0 L-26 -5 L-34 -16 L-39 -16 L-36 -5 L-52 -3 L-57 -9 L-61 -9 L-59 0 L-61 9 L-57 9 L-52 3 L-36 5 L-39 16 L-34 16 L-26 5 Z" fill="#C9A22C"/>
+          </g>
+        </svg>
+        <img src="assets/eam-emblem-512.png" alt="" width="340" height="340">
+      </div>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="wrap">
+      <p class="label">Services</p>
+      <h2>One accountable agent for the whole flight.</h2>
+      <span class="rule"></span>
+      <p class="intro">We work as a general agent for the carrier. Our scope follows the agency services set out in Egyptian Civil Aviation Regulation Part 603: services to the airline, services to aircraft and passengers at the airport, and supervision of the suppliers your flights depend on.</p>
+
+      <div class="families">
+
+        <article class="family">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg>
+          </div>
+          <h3>For the airline</h3>
+          <p>Your standing with the authorities, kept in order.</p>
+          <ul>
+            <li><strong>Representation before the authorities</strong><span>The Civil Aviation Authority, airport companies, customs, immigration and health authorities, within your written authorisation.</span></li>
+            <li><strong>Flight permits and schedule filing</strong><span>Overflight, landing and non-scheduled permits, seasonal schedule filing and slot coordination support.</span></li>
+            <li><strong>Fees and statistics</strong><span>Payment of authority fees on your behalf, and the monthly and annual air-transport statistics returns.</span></li>
+            <li><strong>Aviation consultancy</strong><span>Advice for carriers opening or operating routes to Egypt: requirements, procedures and local practice.</span></li>
+          </ul>
+        </article>
+
+        <article class="family">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18M12 9l-8 4v2l8-2M12 9l8 4v2l-8-2M9.5 20.5L12 19l2.5 1.5"/></svg>
+          </div>
+          <h3>At the airport</h3>
+          <p>A supervisor on the station for every turnaround.</p>
+          <ul>
+            <li><strong>Station management and passenger services</strong><span>Planning the turnaround and supervising check-in, boarding, arrivals and travel-document formalities.</span></li>
+            <li><strong>Ground handling supervision</strong><span>Oversight of the licensed ground handler against your handling agreement and your standards.</span></li>
+            <li><strong>Load control verification</strong><span>Cross-check of the loading instruction, loadsheet and NOTOC before they reach the captain.</span></li>
+            <li><strong>Crew and flight coordination</strong><span>Crew hotels and transport, parking positions, flight information and movement messages to your operations centre.</span></li>
+          </ul>
+        </article>
+
+        <article class="family">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3c3 4 6 7 6 10.5a6 6 0 01-12 0C6 10 9 7 12 3z"/></svg>
+          </div>
+          <h3>Supply and support</h3>
+          <p>Suppliers checked and paid, problems followed through.</p>
+          <ul>
+            <li><strong>Fuelling supervision</strong><span>Contracting with licensed fuel suppliers, fuel-quantity coordination with the captain, and payment of fuel and related fees.</span></li>
+            <li><strong>Catering supervision</strong><span>Supervision of catering delivered to your flights by licensed, ISO 22000 compliant caterers.</span></li>
+            <li><strong>Baggage, cargo and mail</strong><span>Mishandled-baggage files and delivery, and supervision of cargo and mail documentation.</span></li>
+            <li><strong>Irregular operations</strong><span>Care of passengers in delays, cancellations and diversions on your instructions, and the required notifications.</span></li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" class="tint">
+    <div class="wrap">
+      <p class="label">How we work</p>
+      <h2>We represent, coordinate, supervise and verify.</h2>
+      <span class="rule"></span>
+
+      <div class="approach">
+        <ol class="principles">
+          <li>
+            <h3>Independent of the suppliers we supervise</h3>
+            <p>We own no ground equipment and sell no handling, fuel or catering of our own. Licensed providers do the physical work; we check it for the carrier.</p>
+          </li>
+          <li>
+            <h3>Acting only within your authorisation</h3>
+            <p>Every action for a carrier rests on a written agency agreement. Decisions on compensation, claims and commercial matters remain yours.</p>
+          </li>
+          <li>
+            <h3>Written procedures for every task</h3>
+            <p>Our staff work to controlled manuals in English and Arabic, and are trained and qualified for the tasks they perform.</p>
+          </li>
+          <li>
+            <h3>Safety and security first</h3>
+            <p>A safety and quality system, an emergency and communication plan and an aviation security programme stand behind the daily operation.</p>
+          </li>
+        </ol>
+
+        <aside class="panel" aria-label="Documented system">
+          <h3>Our documented system</h3>
+          <ul>
+            <li>Handling Operation Manual<small>Passenger, baggage, load control and station procedures</small></li>
+            <li>Operations Specifications<small>The exact scope of services and stations</small></li>
+            <li>Safety and Quality Manual<small>Safety management and quality assurance</small></li>
+            <li>Emergency and Communication Plan<small>Notification and response for irregular events</small></li>
+            <li>Aviation Security Programme<small>Security of staff, documents and processes</small></li>
+            <li>Training Programme<small>Initial and recurrent qualification of staff</small></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stations -->
+  <section id="stations">
+    <div class="wrap">
+      <p class="label">Stations</p>
+      <h2>Ready to serve at Egypt&rsquo;s main gateways.</h2>
+      <span class="rule"></span>
+      <p class="intro">Our head-office station is at Cairo International Airport. The same procedures, standards and supervision apply at every station we serve.</p>
+
+      <div class="stations">
+        <div class="station main">
+          <div class="code">CAI</div>
+          <div class="name">Cairo International Airport</div>
+          <span class="state">Head-office station</span>
+        </div>
+        <div class="station">
+          <div class="code">HRG</div>
+          <div class="name">Hurghada International Airport</div>
+        </div>
+        <div class="station">
+          <div class="code">SSH</div>
+          <div class="name">Sharm El-Sheikh International Airport</div>
+        </div>
+        <div class="station">
+          <div class="code">HBE</div>
+          <div class="name">Borg El Arab International Airport</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company -->
+  <section id="company" class="tint">
+    <div class="wrap">
+      <p class="label">Company</p>
+      <h2>An Egyptian company built for airline agency work.</h2>
+      <span class="rule"></span>
+
+      <div class="company">
+        <div>
+          <p>Egyptian Aviation Management is a limited liability company established in Cairo in 2026. Its purpose is to give air carriers one accountable agent in Egypt for representation before the authorities and for supervision of the services their flights receive.</p>
+          <p>The company is led by aviation professionals with operational, technical and security backgrounds, and it is organised around nominated post-holders for operations, safety and quality, security and training.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Legal form</dt><dd>Limited liability company, Cairo</dd></div>
+          <div><dt>Established</dt><dd>2026</dd></div>
+          <div><dt>Activity</dt><dd>Airline agency and representation, aviation consultancy</dd></div>
+          <div><dt>Regulation</dt><dd>Egyptian Civil Aviation Regulation Part 603</dd></div>
+          <div><dt>Head office</dt><dd>Sheraton Heliopolis, Cairo</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="label">Contact</p>
+      <h2>Planning flights to Egypt? Talk to us.</h2>
+      <p class="intro">Tell us the airports, the aircraft and the season. We will reply with what the authorities require and how we would run your station.</p>
+
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Head office</h3>
+          <p>Office 607, 5 Kamal Hassan Ali Street<br>Sheraton, Heliopolis<br>Cairo, Egypt</p>
+        </div>
+        <div class="contact-card">
+          <h3>Telephone</h3>
+          <p><a href="tel:+201044364488">+20 104 436 4488</a></p>
+        </div>
+        <div class="contact-card">
+          <h3>Email</h3>
+          <p><a href="mailto:info@egyptianaviation.com">info@egyptianaviation.com</a></p>
+          <small>General enquiries</small>
+          <p style="margin-top:12px"><a href="mailto:ops@egyptianaviation.com">ops@egyptianaviation.com</a></p>
+          <small>Operations</small>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="mailto:info@egyptianaviation.com?subject=Enquiry%20%E2%80%94%20airline%20representation%20in%20Egypt">Send an enquiry</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="values">Professionalism<span>·</span>Integrity<span>·</span>Excellence</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; 2026 Egyptian Aviation Management LLC</span>
+    <span>www.egyptianaviation.com</span>
+  </div>
+</footer>
+
+</body>
+</html>
